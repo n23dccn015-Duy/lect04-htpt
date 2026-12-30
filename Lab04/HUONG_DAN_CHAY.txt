@@ -1,0 +1,20 @@
+LAB 04 - DISTRIBUTED LEADER ELECTION (BULLY)
+
+Yeu cau: Python 3.9 tro len, Windows; khong can pip install.
+
+Cach chay:
+1. Vao thu muc Lab04, nhap dup run.bat.
+2. Doc ket qua tren cua so CMD.
+
+Luoc do demo:
+- 5 tien trinh P1..P5 co PID, luong bau chon va TCP socket rieng.
+- P5 la dieu phoi vien ban dau, phat heartbeat.
+- Luong P5 dung, socket dong va tien trinh P5 ket thuc.
+- P2 phat hien timeout, gui ELECTION; P3/P4 phan hoi OK.
+- P4 khong nhan duoc phan hoi tu P5, tu cong bo lam coordinator.
+- Cac nut con lai nhan COORDINATOR va thong nhat P4.
+
+Luu y:
+- Demo chay tren 1 may bang 127.0.0.1, moi nut dung cong TCP khac nhau.
+- Co timeout de mo phong mat ket noi. Chua xu ly day du phan vung mang.
+- Khong co bo unit test rieng; ket qua demo hien thi truc tiep.

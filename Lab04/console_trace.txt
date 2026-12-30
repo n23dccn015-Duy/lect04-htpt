@@ -1,0 +1,32 @@
+[SYSTEM] Start 5 processes P1..P5 with TCP sockets on localhost
+[SYSTEM] P1 PID=15424 TCP port=60289
+[SYSTEM] P2 PID=1416 TCP port=60290
+[SYSTEM] P3 PID=15348 TCP port=60291
+[SYSTEM] P4 PID=17648 TCP port=60292
+[SYSTEM] P5 PID=17336 TCP port=60293
+[SYSTEM] Initial coordinator: P5
+
+[SYSTEM] Inject crash: stopping active leader thread P5
+[SYSTEM] P5 process stopped; TCP listener closed
+[P2] Timeout detected! Leader P5 unavailable; initiating election
+[P2] Send ELECTION -> P3, P4, P5
+[P3] Recv ELECTION from P2 -> Reply OK
+[P4] Recv ELECTION from P2 -> Reply OK
+[P4] Send ELECTION -> P5
+[P3] Send ELECTION -> P4, P5
+[P4] Recv ELECTION from P3 -> Reply OK
+[P2] Recv OK from P3; wait for COORDINATOR
+[P3] Recv OK from P4; wait for COORDINATOR
+[P4] Timeout waiting for higher IDs -> NEW LEADER!
+[P4] Broadcast COORDINATOR victory to P1, P2, P3
+[P1] Recv COORDINATOR -> P4 is leader
+[P2] Recv COORDINATOR -> P4 is leader
+[P3] Recv COORDINATOR -> P4 is leader
+
+[SYSTEM] Coordinator status obtained over TCP:
+[SYSTEM] P1 -> leader P4
+[SYSTEM] P2 -> leader P4
+[SYSTEM] P3 -> leader P4
+[SYSTEM] P4 -> leader P4
+[SYSTEM] DEMO COMPLETE: remaining nodes agree on new leader P4
+[SYSTEM] All node processes stopped
