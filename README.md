@@ -1,7 +1,7 @@
 # Chương 04 · Tiến trình, luồng và điều phối
 
 **Khoa Công nghệ Thông tin 2**<br>
-Học viện Công nghệ Bưu chính Viễn thông - Phân viện Thành phố Hồ Chí Minh<br>
+Học viện Công nghệ Bưu chính Viễn thông - Thành phố Hồ Chí Minh<br>
 **Học phần** INT1405 Hệ thống Phân tán<br>
 **Sinh viên** Nguyễn Ngọc Duy · **Mã SV** N23DCCN015<br>
 **Email trường** n23dccn015@student.ptithcm.edu.vn
@@ -16,19 +16,29 @@ Triển khai Bully hoặc Ring trên năm tiến trình P1–P5 giao tiếp qua 
 
 1. Cài Python 3.9 trở lên và kiểm tra bằng `python --version`. Chương trình dùng thư viện chuẩn của Python.
 2. Mở PowerShell tại thư mục `lect04-htpt` và chạy `.\Lab04\run.bat`. Bạn cũng có thể nhấp đúp vào [run.bat](Lab04/run.bat) trong File Explorer.
-3. Đọc kết quả trong cửa sổ lệnh. Khi kịch bản hoàn tất, nhấn phím bất kỳ để đóng cửa sổ.
+3. Khi kịch bản kết thúc, nhấn phím bất kỳ để đóng cửa sổ.
 
-Để chạy trực tiếp từ `lect04-htpt`, dùng lệnh sau.
+### Giải thích lệnh chạy
+
+`run.bat` chạy `code\main.py` để tạo năm tiến trình P1–P5. Mỗi tiến trình có cổng TCP và luồng bầu chọn riêng. Chương trình tự dừng P5 để kiểm tra thuật toán Bully.
+
+### Chạy trực tiếp bằng Python
 
 ```powershell
 python -X utf8 -u .\Lab04\code\main.py
 ```
 
+Cờ `-X utf8` bật chế độ UTF-8 và `-u` hiển thị log ngay khi chương trình ghi ra.
+
+## Tình huống demo
+
+1. **Khởi động.** Đối chiếu năm PID và cổng TCP trong log. P5 là điều phối viên ban đầu và gửi heartbeat đến các nút còn lại.
+2. **Mất điều phối viên.** Sau dòng `P5 process stopped`, P2 hết thời gian chờ và gửi `ELECTION` tới P3, P4, P5. P3 và P4 trả `OK`.
+3. **Bầu lại.** P4 chờ P5, hết hạn rồi gửi `COORDINATOR` cho P1–P3. Xem bốn dòng trạng thái cuối để xác nhận P1–P4 cùng chọn P4.
+
 ## Kết quả chạy
 
-Chương trình dùng Bully. Mỗi tiến trình có một luồng bầu chọn và cổng TCP riêng. Sau khi P5 dừng, P2 hết thời gian chờ heartbeat và gửi `ELECTION` tới P3, P4, P5. P3 và P4 trả `OK`. P4 chờ P5, hết hạn rồi gửi `COORDINATOR` tới P1–P3. Truy vấn trạng thái qua TCP xác nhận cả bốn tiến trình còn lại đều chọn P4.
-
-Với N nút, trường hợp xấu nhất có O(N²) thông điệp. PID, cổng TCP và thứ tự phản hồi thay đổi theo lần chạy.
+Lần chạy mẫu kết thúc với `DEMO COMPLETE: remaining nodes agree on new leader P4`. PID, cổng TCP và thứ tự phản hồi có thể thay đổi. Với N nút, trường hợp xấu nhất có O(N²) thông điệp.
 
 ## Ảnh chụp màn hình
 
