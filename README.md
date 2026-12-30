@@ -10,26 +10,7 @@ Học viện Công nghệ Bưu chính Viễn thông - Phân viện Thành phố 
 
 Triển khai Bully hoặc Ring trên năm tiến trình P1–P5 giao tiếp qua socket. Giả lập sự cố bằng cách dừng P5, phát hiện timeout và tự bầu P4. Nộp mã nguồn, log bầu chọn và báo cáo kiến trúc hai trang có phân tích độ phức tạp thông điệp và trường hợp biên.
 
-[Mã nguồn](Lab04/code/) · [Nhật ký chạy](Lab04/console_trace.txt) · [Bài tập và lời giải](B%C3%A0i%20T%E1%BA%ADp.docx) · [Báo cáo thiết kế](B%C3%A1o%20C%C3%A1o.docx)
-
-<details>
-<summary>Đề bài gốc và tiêu chí chấm · Nhóm 2, dòng 5 trong bảng giao bài</summary>
-
-**Distributed Leader Election Simulator**<br>
-Python, Java, or Go (Multi-threaded Sockets)
-
-5 socket processes (P1..P5) implementing Bully or Ring election with coordinator crash injection (P5 terminated).
-
-Executable simulator code, console election trace log, 2-page architectural design report.
-
-- Election Protocol Logic (40%): Correct Bully Algorithm or Ring Election message state machine.
-- Automated Failure Detection (30%): Timeout detection upon coordinator P5 crash and automatic re-election of P4.
-- Execution Trace Output (20%): Clear console trace showing ELECTION, OK, and COORDINATOR messages.
-- Design Report (10%): 2-page architectural design report covering message complexity and edge cases.
-
-</details>
-
-Nội dung thực hành theo tài liệu Lecture 04, trang 36–37 của tệp PDF.
+[Mã nguồn](Lab04/code/) · [Nhật ký chạy](Lab04/console_trace.txt) · [Bài tập và lời giải](B%C3%A0i%20T%E1%BA%ADp.pdf) · [Báo cáo thiết kế](B%C3%A1o%20C%C3%A1o.pdf)
 
 ## Cài đặt và chạy
 
